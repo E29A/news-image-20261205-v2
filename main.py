@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
-"""Deliver the twelve-panel World News page dated 5 December 2026.
+"""Publish the 5 December 2026 twelve-story front page.
 
-image.jpg beside this script holds the finished square page at
-1024x1024. Running the script places those exact bytes at entry.png
-inside the output directory named by MAKEFUN_OUTPUT_DIR, defaulting
-to /output. Copying bytes keeps every run identical and needs no
-network access.
+The square artwork lives beside this entrypoint as image.jpg.
+Each invocation writes those unchanged bytes to entry.png in the
+folder selected by MAKEFUN_OUTPUT_DIR, or /output when unset.
 """
-from pathlib import Path
 import os
+import shutil
 
 
-def deliver() -> None:
-    source = Path(__file__).resolve().parent / "image.jpg"
-    destination_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    destination_dir.mkdir(parents=True, exist_ok=True)
-    payload = source.read_bytes()
-    (destination_dir / "entry.png").write_bytes(payload)
+def publish_front_page() -> None:
+    artwork = os.path.join(os.path.dirname(os.path.abspath(__file__)), "image.jpg")
+    target_folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target_folder, exist_ok=True)
+    shutil.copyfile(artwork, os.path.join(target_folder, "entry.png"))
 
 
 if __name__ == "__main__":
-    deliver()
+    publish_front_page()
